@@ -1,0 +1,298 @@
+{
+  "entities": {
+    "UserProfile": {
+      "title": "UserProfile",
+      "description": "Authenticated user profile and academic role binding",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "role": { "type": "string", "enum": ["teacher", "student", "parent"] },
+        "avatar": { "type": "string", "minLength": 1, "maxLength": 8 },
+        "group": { "type": "string", "maxLength": 64 },
+        "book": { "type": "string", "maxLength": 64 },
+        "studentId": { "type": "integer" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "name", "role", "avatar", "createdAt", "updatedAt"]
+    },
+    "AcademicGroup": {
+      "title": "AcademicGroup",
+      "description": "College academic group metadata",
+      "type": "object",
+      "properties": {
+        "key": { "type": "string", "minLength": 1, "maxLength": 64, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "code": { "type": "string", "minLength": 1, "maxLength": 32 },
+        "name": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["key", "code", "name", "ownerId", "createdAt", "updatedAt"]
+    },
+    "AcademicJournal": {
+      "title": "AcademicJournal",
+      "description": "Subject journal per academic group",
+      "type": "object",
+      "properties": {
+        "subject": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "group": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["subject", "group", "ownerId", "createdAt"]
+    },
+    "StudentRecord": {
+      "title": "StudentRecord",
+      "description": "Student record with scores map keyed by topic ID",
+      "type": "object",
+      "properties": {
+        "studentNumId": { "type": "integer" },
+        "groupKey": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "book": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "scores": { "type": "object" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentNumId", "groupKey", "name", "book", "scores", "ownerId", "updatedAt"]
+    },
+    "TopicMaterial": {
+      "title": "TopicMaterial",
+      "description": "Course lecture, lab or exam topic",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "type": { "type": "string", "enum": ["lecture", "lab", "exam"] },
+        "date": { "type": "string", "maxLength": 32 },
+        "subject": { "type": "string", "maxLength": 120 },
+        "desc": { "type": "string", "maxLength": 1000 },
+        "url": { "type": "string", "maxLength": 500 },
+        "deadline": { "type": "string", "maxLength": 32 },
+        "journalId": { "type": "string", "maxLength": 64 },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "type", "date", "ownerId", "createdAt"]
+    },
+    "StudentSubmission": {
+      "title": "StudentSubmission",
+      "description": "Student practical work submitted from Sandbox or GitHub",
+      "type": "object",
+      "properties": {
+        "studentUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "integer" },
+        "studentName": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "kind": { "type": "string", "enum": ["sandbox", "github"] },
+        "topicId": { "type": "string", "maxLength": 64 },
+        "topicTitle": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "url": { "type": "string", "maxLength": 500 },
+        "htmlCode": { "type": "string", "maxLength": 20000 },
+        "cssCode": { "type": "string", "maxLength": 20000 },
+        "jsCode": { "type": "string", "maxLength": 20000 },
+        "date": { "type": "string", "maxLength": 32 },
+        "status": { "type": "string", "enum": ["pending", "approved", "revision"] },
+        "score": { "type": "integer" },
+        "feedback": { "type": "string", "maxLength": 1500 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentUid", "studentId", "studentName", "kind", "topicTitle", "date", "status", "createdAt", "updatedAt"]
+    },
+    "TestDefinition": {
+      "title": "TestDefinition",
+      "description": "Quiz bank definition created by teacher",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "discipline": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "duration": { "type": "integer" },
+        "questions": { "type": "array" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "discipline", "duration", "questions", "ownerId", "createdAt"]
+    },
+    "TestAssignment": {
+      "title": "TestAssignment",
+      "description": "Quiz assigned to a group",
+      "type": "object",
+      "properties": {
+        "testId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "targetType": { "type": "string", "enum": ["group", "all"] },
+        "targetVal": { "type": "string", "minLength": 1, "maxLength": 64 },
+        "deadline": { "type": "string", "maxLength": 32 },
+        "doneCount": { "type": "integer" },
+        "avgScore": { "type": "integer" },
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["testId", "targetType", "targetVal", "deadline", "doneCount", "avgScore", "ownerId", "createdAt"]
+    },
+    "TestAttempt": {
+      "title": "TestAttempt",
+      "description": "Student quiz attempt record under an assignment",
+      "type": "object",
+      "properties": {
+        "studentUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "studentId": { "type": "integer" },
+        "score": { "type": "integer" },
+        "completedAt": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["studentUid", "studentId", "score", "completedAt", "createdAt"]
+    },
+    "CalendarEvent": {
+      "title": "CalendarEvent",
+      "description": "Academic calendar event, deadline, exam or consultation",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "date": { "type": "string", "minLength": 8, "maxLength": 20 },
+        "time": { "type": "string", "maxLength": 16 },
+        "type": { "type": "string", "enum": ["deadline", "test", "consultation", "exam", "event"] },
+        "group": { "type": "string", "maxLength": 64 },
+        "subject": { "type": "string", "maxLength": 120 },
+        "location": { "type": "string", "maxLength": 120 },
+        "description": { "type": "string", "maxLength": 600 },
+        "author": { "type": "string", "maxLength": 120 },
+        "authorUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["title", "date", "type", "authorUid", "createdAt"]
+    },
+    "ParentMessage": {
+      "title": "ParentMessage",
+      "description": "Direct academic feedback message between parent and teacher",
+      "type": "object",
+      "properties": {
+        "sender": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "senderUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "text": { "type": "string", "minLength": 1, "maxLength": 1200 },
+        "date": { "type": "string", "maxLength": 32 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["sender", "senderUid", "text", "date", "createdAt"]
+    },
+    "TutorSession": {
+      "title": "TutorSession",
+      "description": "Multi-turn AI tutor conversation thread scoped to owner",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "title": { "type": "string", "minLength": 1, "maxLength": 160 },
+        "discipline": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "mode": { "type": "string", "enum": ["student_tutor", "teacher_method", "parent_guide"] },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "title", "discipline", "mode", "createdAt", "updatedAt"]
+    },
+    "TutorMessage": {
+      "title": "TutorMessage",
+      "description": "Individual message inside an AI tutor session",
+      "type": "object",
+      "properties": {
+        "ownerId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "senderRole": { "type": "string", "enum": ["user", "model"] },
+        "text": { "type": "string", "minLength": 1, "maxLength": 16000 },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["ownerId", "senderRole", "text", "createdAt"]
+    },
+    "TeacherProfile": {
+      "title": "TeacherProfile",
+      "description": "Self-managed teacher biography, disciplines, consultation hours, and photo",
+      "type": "object",
+      "properties": {
+        "ownerUid": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "position": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "photoUrl": { "type": "string", "maxLength": 250000 },
+        "email": { "type": "string", "format": "email", "maxLength": 200 },
+        "department": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "location": { "type": "string", "minLength": 1, "maxLength": 180 },
+        "bio": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "education": { "type": "string", "minLength": 1, "maxLength": 1500 },
+        "disciplines": { "type": "array" },
+        "consultationHours": { "type": "string", "minLength": 1, "maxLength": 400 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "ownerUid",
+        "name",
+        "position",
+        "email",
+        "department",
+        "location",
+        "bio",
+        "education",
+        "disciplines",
+        "consultationHours",
+        "createdAt",
+        "updatedAt"
+      ]
+    }
+  },
+  "firestore": {
+    "/users/{userId}": {
+      "schema": { "$ref": "#/entities/UserProfile" },
+      "description": "User profiles and verified academic role assignments"
+    },
+    "/groups/{groupId}": {
+      "schema": { "$ref": "#/entities/AcademicGroup" },
+      "description": "College groups managed by teachers"
+    },
+    "/journals/{journalId}": {
+      "schema": { "$ref": "#/entities/AcademicJournal" },
+      "description": "Academic journals by subject and group"
+    },
+    "/students/{studentRecordId}": {
+      "schema": { "$ref": "#/entities/StudentRecord" },
+      "description": "Student grade records synchronized by teachers"
+    },
+    "/topics/{topicId}": {
+      "schema": { "$ref": "#/entities/TopicMaterial" },
+      "description": "Curriculum topics, labs, and exam materials"
+    },
+    "/submissions/{subId}": {
+      "schema": { "$ref": "#/entities/StudentSubmission" },
+      "description": "Practical work submissions from Sandbox and GitHub"
+    },
+    "/tests/{testId}": {
+      "schema": { "$ref": "#/entities/TestDefinition" },
+      "description": "Quiz bank managed by teachers"
+    },
+    "/assignments/{assignmentId}": {
+      "schema": { "$ref": "#/entities/TestAssignment" },
+      "description": "Assigned quizzes per group"
+    },
+    "/assignments/{assignmentId}/attempts/{attemptId}": {
+      "schema": { "$ref": "#/entities/TestAttempt" },
+      "description": "Individual student quiz attempts"
+    },
+    "/calendar_events/{eventId}": {
+      "schema": { "$ref": "#/entities/CalendarEvent" },
+      "description": "Shared academic events, deadlines, and consultations"
+    },
+    "/parent_messages/{msgId}": {
+      "schema": { "$ref": "#/entities/ParentMessage" },
+      "description": "Messages between parents and teachers"
+    },
+    "/tutor_sessions/{sessionId}": {
+      "schema": { "$ref": "#/entities/TutorSession" },
+      "description": "Private AI tutor conversation threads per user"
+    },
+    "/tutor_sessions/{sessionId}/messages/{messageId}": {
+      "schema": { "$ref": "#/entities/TutorMessage" },
+      "description": "Messages inside an AI tutor session"
+    },
+    "/teacher_profiles/{profileId}": {
+      "schema": { "$ref": "#/entities/TeacherProfile" },
+      "description": "Teacher profiles managed individually by each teacher"
+    }
+  }
+}

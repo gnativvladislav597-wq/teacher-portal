@@ -1,0 +1,571 @@
+    /* Custom scrollbars */
+    .custom-scrollbar::-webkit-scrollbar {
+        height: 6px;
+        width: 6px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-track {
+        background: rgba(15, 23, 42, 0.08);
+        border-radius: 4px;
+    }
+    .custom-scrollbar::-webkit-scrollbar-thumb {
+        background: rgba(148, 163, 184, 0.5);
+        border-radius: 4px;
+    }
+
+    /* Sticky table column effect with strict width anchoring */
+    .sticky-col-1 {
+        position: sticky;
+        left: 0;
+        z-index: 15;
+        background-color: inherit;
+        width: 48px;
+        min-width: 48px;
+        max-width: 48px;
+    }
+    .sticky-col-2 {
+        position: sticky;
+        left: 48px;
+        z-index: 15;
+        background-color: inherit;
+    }
+
+    .no-print { display: block; }
+    .print-only { display: none; }
+
+    /* ICON FONT GUARD: глобальні перевизначення шрифтів (дислексія, епохи, теми) не повинні ламати іконки Font Awesome */
+    html body i.fa, html body i.fas, html body i.fa-solid, html body span.fa-solid { font-family: "Font Awesome 6 Free" !important; font-weight: 900 !important; letter-spacing: normal !important; font-style: normal !important; text-transform: none !important; }
+    html body i.far, html body i.fa-regular { font-family: "Font Awesome 6 Free" !important; font-weight: 400 !important; letter-spacing: normal !important; font-style: normal !important; }
+    html body i.fab, html body i.fa-brands { font-family: "Font Awesome 6 Brands" !important; font-weight: 400 !important; letter-spacing: normal !important; font-style: normal !important; }
+
+    /* ACCESSIBILITY & INCLUSION SUITE STYLES (WCAG 2.1 AAA) */
+    html.font-scale-125 { font-size: 18px; }
+    html.font-scale-150 { font-size: 21px; }
+
+    body.dyslexia-font, body.dyslexia-font * {
+        font-family: 'Courier Prime', 'Special Elite', monospace !important;
+        letter-spacing: 0.06em !important;
+        line-height: 1.75 !important;
+        word-spacing: 0.12em !important;
+    }
+
+    /* HIGH CONTRAST DARK MODE (Black & Yellow - Max WCAG AAA Contrast) */
+    body.ultra-high-contrast,
+    body.ultra-high-contrast * {
+        background-color: #000000 !important;
+        color: #ffff00 !important;
+        border-color: #ffff00 !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+        opacity: 1 !important;
+        filter: none !important;
+        background-image: none !important;
+    }
+    body.ultra-high-contrast .sticky-col-1,
+    body.ultra-high-contrast .sticky-col-2 {
+        background-color: #000000 !important;
+        color: #ffff00 !important;
+    }
+    body.ultra-high-contrast button,
+    body.ultra-high-contrast input,
+    body.ultra-high-contrast select,
+    body.ultra-high-contrast textarea {
+        background-color: #000000 !important;
+        color: #ffff00 !important;
+        border: 2px solid #ffff00 !important;
+        font-weight: 900 !important;
+        opacity: 1 !important;
+    }
+    body.ultra-high-contrast option {
+        background-color: #000000 !important;
+        color: #ffff00 !important;
+    }
+    body.ultra-high-contrast a,
+    body.ultra-high-contrast .text-brand-600,
+    body.ultra-high-contrast .text-blue-600,
+    body.ultra-high-contrast .text-amber-400 {
+        color: #00ffff !important;
+        text-decoration: underline !important;
+        font-weight: 800 !important;
+    }
+
+    /* HIGH CONTRAST LIGHT MODE (White & Black - High Visibility) */
+    body.light-high-contrast,
+    body.light-high-contrast * {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        border-color: #000000 !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+        opacity: 1 !important;
+        background-image: none !important;
+    }
+    body.light-high-contrast button,
+    body.light-high-contrast input,
+    body.light-high-contrast select,
+    body.light-high-contrast textarea {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        border: 2px solid #000000 !important;
+        font-weight: 900 !important;
+    }
+    body.light-high-contrast a {
+        color: #0000ff !important;
+        text-decoration: underline !important;
+        font-weight: bold !important;
+    }
+
+    /* HIGH CONTRAST SOFT YELLOW MODE (Yellow & Black) */
+    body.yellow-high-contrast,
+    body.yellow-high-contrast * {
+        background-color: #ffffcc !important;
+        color: #000000 !important;
+        border-color: #000000 !important;
+        box-shadow: none !important;
+        text-shadow: none !important;
+        opacity: 1 !important;
+        background-image: none !important;
+    }
+    body.yellow-high-contrast button,
+    body.yellow-high-contrast input,
+    body.yellow-high-contrast select,
+    body.yellow-high-contrast textarea {
+        background-color: #ffffff !important;
+        color: #000000 !important;
+        border: 2px solid #000000 !important;
+        font-weight: 900 !important;
+    }
+
+    body.monochrome-mode { filter: grayscale(100%) !important; }
+    body.invert-mode { filter: invert(100%) hue-rotate(180deg) !important; }
+
+    body.focus-highlight *:focus-visible {
+        outline: 4px solid #f59e0b !important;
+        outline-offset: 3px !important;
+        border-radius: 4px !important;
+    }
+
+    body.reduced-motion *, body.reduced-motion *::before, body.reduced-motion *::after {
+        animation: none !important;
+        transition: none !important;
+        scroll-behavior: auto !important;
+    }
+
+    /* COLORBLINDNESS MATRIX FILTERS */
+    body.protanopia-filter { filter: url('#protanopia-matrix') !important; }
+    body.deuteranopia-filter { filter: url('#deuteranopia-matrix') !important; }
+    body.tritanopia-filter { filter: url('#tritanopia-matrix') !important; }
+
+    body.line-height-high, body.line-height-high * { line-height: 2.1 !important; }
+    body.letter-spacing-wide, body.letter-spacing-wide * { letter-spacing: 0.12em !important; word-spacing: 0.22em !important; }
+
+    body.big-cursor, body.big-cursor * {
+        cursor: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='38' height='38' viewBox='0 0 24 24' fill='%23fbbf24' stroke='%23090d16' stroke-width='2'%3E%3Cpath d='M3 3l7 18 3-7 7-3L3 3z'/%3E%3C/svg%3E"), auto !important;
+    }
+
+    #reading-ruler {
+        position: fixed;
+        left: 0;
+        width: 100vw;
+        height: 38px;
+        background: rgba(251, 191, 36, 0.28);
+        border-top: 3px solid #f59e0b;
+        border-bottom: 3px solid #f59e0b;
+        pointer-events: none;
+        z-index: 9999;
+        display: none;
+        box-shadow: 0 0 18px rgba(245, 158, 11, 0.5);
+    }
+
+    #reading-spotlight {
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 9998;
+        display: none;
+        background: radial-gradient(circle 200px at var(--mouse-x, 50%) var(--mouse-y, 50%), transparent 0%, rgba(3, 7, 18, 0.88) 100%);
+    }
+
+    .perspective-1000 { perspective: 1000px; }
+    .transform-style-3d { transform-style: preserve-3d; }
+    .backface-hidden { backface-visibility: hidden; }
+    .rotate-y-180 { transform: rotateY(180deg); }
+
+    /* ERA 1: 1950s VINTAGE ANALOG PAPER */
+    body.era-1950 {
+        background-color: #ede2c4 !important;
+        color: #2b1e10 !important;
+        font-family: 'Courier Prime', 'Special Elite', monospace !important;
+        background-image: radial-gradient(#d3c4a2 1px, transparent 0) !important;
+        background-size: 24px 24px !important;
+    }
+    body.era-1950 header {
+        background: #2b1e10 !important;
+        color: #f4ebd0 !important;
+        border-bottom: 4px double #5c4033 !important;
+    }
+    body.era-1950 .bg-white, 
+    body.era-1950 .bg-slate-50,
+    body.era-1950 .bg-slate-100,
+    body.era-1950 .bg-slate-900, 
+    body.era-1950 .bg-slate-950,
+    body.era-1950 .bg-slate-800 {
+        background-color: #f8f1df !important;
+        color: #2b1e10 !important;
+        border: 2px solid #2b1e10 !important;
+        box-shadow: 4px 4px 0px #2b1e10 !important;
+        border-radius: 2px !important;
+    }
+    body.era-1950 button {
+        border-radius: 2px !important;
+        font-family: 'Courier Prime', monospace !important;
+        text-transform: uppercase !important;
+        font-weight: bold !important;
+        box-shadow: 2px 2px 0px #2b1e10 !important;
+        border: 1px solid #2b1e10 !important;
+    }
+
+    /* ERA 3: 2077 CYBERPUNK HUD */
+    body.era-future {
+        background-color: #030712 !important;
+        color: #e0f7ff !important;
+        font-family: 'Rajdhani', 'Orbitron', sans-serif !important;
+        background-image: 
+            linear-gradient(rgba(0, 243, 255, 0.07) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(0, 243, 255, 0.07) 1px, transparent 1px) !important;
+        background-size: 32px 32px !important;
+    }
+    body.era-future header {
+        background: rgba(6, 12, 30, 0.96) !important;
+        border-bottom: 2px solid #00f3ff !important;
+        box-shadow: 0 0 25px rgba(0, 243, 255, 0.4) !important;
+    }
+    body.era-future nav {
+        background: #060d1f !important;
+        border-bottom: 1px solid rgba(0, 243, 255, 0.3) !important;
+    }
+    body.era-future .bg-white,
+    body.era-future .bg-slate-50,
+    body.era-future .bg-slate-100,
+    body.era-future .bg-slate-200,
+    body.era-future .bg-slate-800,
+    body.era-future .bg-slate-900,
+    body.era-future .bg-slate-950,
+    body.era-future .bg-amber-50,
+    body.era-future .bg-amber-50\/40,
+    body.era-future .bg-amber-500\/10,
+    body.era-future .bg-emerald-50,
+    body.era-future .bg-emerald-500\/10,
+    body.era-future .bg-blue-50,
+    body.era-future .bg-blue-500\/10,
+    body.era-future .bg-indigo-50,
+    body.era-future .printable-area {
+        background: rgba(10, 20, 42, 0.94) !important;
+        color: #e0f7ff !important;
+        border: 1px solid #00f3ff !important;
+        box-shadow: 0 0 15px rgba(0, 243, 255, 0.25) !important;
+        border-radius: 10px !important;
+    }
+    body.era-future p,
+    body.era-future span,
+    body.era-future div,
+    body.era-future label,
+    body.era-future td,
+    body.era-future th,
+    body.era-future li {
+        color: #d8f5ff !important;
+    }
+    body.era-future h1, 
+    body.era-future h2, 
+    body.era-future h3, 
+    body.era-future h4, 
+    body.era-future strong {
+        color: #00f3ff !important;
+        text-shadow: 0 0 8px rgba(0, 243, 255, 0.6);
+    }
+    body.era-future input,
+    body.era-future select,
+    body.era-future textarea {
+        background-color: #060d1f !important;
+        color: #00f3ff !important;
+        border: 1px solid #00f3ff !important;
+        box-shadow: inset 0 0 8px rgba(0, 243, 255, 0.2) !important;
+    }
+
+    /* 2077: пастельні «пілюлі» (типи занять, статуси, бейджі) — темний неоновий варіант, щоб текст читався */
+    body.era-future .bg-blue-100,
+    body.era-future .bg-blue-200 {
+        background: rgba(0,163,255,0.14) !important;
+        color: #7dd3fc !important;
+        border: 1px solid rgba(0,163,255,0.75) !important;
+        box-shadow: 0 0 8px rgba(0,163,255,0.35) !important;
+    }
+    body.era-future .bg-blue-100 *,
+    body.era-future .bg-blue-200 * { color: #7dd3fc !important; }
+    body.era-future .bg-emerald-100,
+    body.era-future .bg-emerald-200 {
+        background: rgba(0,255,157,0.14) !important;
+        color: #6ee7b7 !important;
+        border: 1px solid rgba(0,255,157,0.75) !important;
+        box-shadow: 0 0 8px rgba(0,255,157,0.35) !important;
+    }
+    body.era-future .bg-emerald-100 *,
+    body.era-future .bg-emerald-200 * { color: #6ee7b7 !important; }
+    body.era-future .bg-amber-100,
+    body.era-future .bg-amber-200 {
+        background: rgba(255,191,0,0.14) !important;
+        color: #fcd34d !important;
+        border: 1px solid rgba(255,191,0,0.75) !important;
+        box-shadow: 0 0 8px rgba(255,191,0,0.35) !important;
+    }
+    body.era-future .bg-amber-100 *,
+    body.era-future .bg-amber-200 * { color: #fcd34d !important; }
+    body.era-future .bg-purple-50,
+    body.era-future .bg-purple-100,
+    body.era-future .bg-purple-200 {
+        background: rgba(192,132,252,0.14) !important;
+        color: #e9d5ff !important;
+        border: 1px solid rgba(192,132,252,0.75) !important;
+        box-shadow: 0 0 8px rgba(192,132,252,0.35) !important;
+    }
+    body.era-future .bg-purple-50 *,
+    body.era-future .bg-purple-100 *,
+    body.era-future .bg-purple-200 * { color: #e9d5ff !important; }
+    body.era-future .bg-rose-50,
+    body.era-future .bg-rose-100,
+    body.era-future .bg-rose-200 {
+        background: rgba(255,60,110,0.14) !important;
+        color: #fda4af !important;
+        border: 1px solid rgba(255,60,110,0.75) !important;
+        box-shadow: 0 0 8px rgba(255,60,110,0.35) !important;
+    }
+    body.era-future .bg-rose-50 *,
+    body.era-future .bg-rose-100 *,
+    body.era-future .bg-rose-200 * { color: #fda4af !important; }
+    body.era-future .bg-indigo-100,
+    body.era-future .bg-indigo-200 {
+        background: rgba(129,140,248,0.14) !important;
+        color: #c7d2fe !important;
+        border: 1px solid rgba(129,140,248,0.75) !important;
+        box-shadow: 0 0 8px rgba(129,140,248,0.35) !important;
+    }
+    body.era-future .bg-indigo-100 *,
+    body.era-future .bg-indigo-200 * { color: #c7d2fe !important; }
+
+    /* ГРАМОТА: однаковий вигляд в усіх епохах і темах, на екрані та в друці (режими високої контрастності для доступності мають пріоритет) */
+    body:not(.ultra-high-contrast):not(.light-high-contrast):not(.yellow-high-contrast) #view-certificates .cert-sheet {
+        background: #fffaf0 !important;
+        color: #1e293b !important;
+        border: 8px double rgba(146, 64, 14, 0.6) !important;
+        border-radius: 1rem !important;
+        box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.25) !important;
+        font-family: Georgia, 'Times New Roman', serif !important;
+        text-shadow: none !important;
+        text-transform: none;
+    }
+    body:not(.ultra-high-contrast):not(.light-high-contrast):not(.yellow-high-contrast) #view-certificates .cert-sheet *:not(i) {
+        font-family: Georgia, 'Times New Roman', serif !important;
+        text-shadow: none !important;
+        letter-spacing: normal;
+    }
+    body:not(.ultra-high-contrast):not(.light-high-contrast):not(.yellow-high-contrast) #view-certificates .cert-sheet .cert-org,
+    body:not(.ultra-high-contrast):not(.light-high-contrast):not(.yellow-high-contrast) #view-certificates .cert-sheet .cert-title { color: #78350f !important; }
+    body:not(.ultra-high-contrast):not(.light-high-contrast):not(.yellow-high-contrast) #view-certificates .cert-sheet .cert-org { letter-spacing: .1em; }
+    body:not(.ultra-high-contrast):not(.light-high-contrast):not(.yellow-high-contrast) #view-certificates .cert-sheet .cert-title { letter-spacing: .05em; }
+    body:not(.ultra-high-contrast):not(.light-high-contrast):not(.yellow-high-contrast) #view-certificates .cert-sheet .cert-sub { color: #92400e !important; }
+    body:not(.ultra-high-contrast):not(.light-high-contrast):not(.yellow-high-contrast) #view-certificates .cert-sheet .cert-name { color: #0f172a !important; text-decoration-color: #d97706 !important; }
+    body:not(.ultra-high-contrast):not(.light-high-contrast):not(.yellow-high-contrast) #view-certificates .cert-sheet .cert-text,
+    body:not(.ultra-high-contrast):not(.light-high-contrast):not(.yellow-high-contrast) #view-certificates .cert-sheet .cert-text strong { color: #334155 !important; }
+    body:not(.ultra-high-contrast):not(.light-high-contrast):not(.yellow-high-contrast) #view-certificates .cert-sheet .cert-foot { color: #1e293b !important; border-top: 1px solid rgba(146, 64, 14, 0.3) !important; }
+    body:not(.ultra-high-contrast):not(.light-high-contrast):not(.yellow-high-contrast) #view-certificates .cert-sheet .cert-foot p { color: #1e293b !important; }
+    body:not(.ultra-high-contrast):not(.light-high-contrast):not(.yellow-high-contrast) #view-certificates .cert-sheet .cert-note { color: #64748b !important; }
+    body:not(.ultra-high-contrast):not(.light-high-contrast):not(.yellow-high-contrast) #view-certificates .cert-sheet .cert-verify { color: #047857 !important; }
+    @media print {
+        body:not(.ultra-high-contrast):not(.light-high-contrast):not(.yellow-high-contrast) #view-certificates .cert-sheet { box-shadow: none !important; max-width: none !important; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+    }
+
+    .cyber-scanlines::before {
+        content: " ";
+        display: block;
+        position: fixed;
+        top: 0; left: 0; bottom: 0; right: 0;
+        background: linear-gradient(rgba(18, 16, 16, 0) 50%, rgba(0, 0, 0, 0.25) 50%), linear-gradient(90deg, rgba(255, 0, 0, 0.03), rgba(0, 255, 0, 0.01), rgba(0, 0, 255, 0.03));
+        z-index: 9990;
+        background-size: 100% 4px, 6px 100%;
+        pointer-events: none;
+        opacity: 0.6;
+    }
+
+    /* CUSTOM COLOR THEMES */
+    body.theme-emerald { background-color: #f0fdf4 !important; color: #14532d !important; }
+    body.theme-emerald header { background: linear-gradient(135deg, #064e3b 0%, #047857 100%) !important; }
+    body.theme-emerald nav { background-color: #022c22 !important; }
+    body.theme-emerald .bg-white { background-color: #ffffff !important; border-color: #bbf7d0 !important; }
+
+    body.theme-nordic { background-color: #0f172a !important; color: #f8fafc !important; }
+    body.theme-nordic header { background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%) !important; border-bottom: 2px solid #38bdf8 !important; }
+    body.theme-nordic nav { background-color: #020617 !important; }
+    body.theme-nordic .bg-white { background-color: #1e293b !important; color: #f8fafc !important; border-color: #334155 !important; }
+
+    body.theme-purple { background-color: #faf5ff !important; color: #3b0764 !important; }
+    body.theme-purple header { background: linear-gradient(135deg, #3b0764 0%, #6b21a8 100%) !important; }
+    body.theme-purple nav { background-color: #240046 !important; }
+    body.theme-purple .bg-white { background-color: #ffffff !important; border-color: #e9d5ff !important; }
+
+    body.theme-dracula { background-color: #282a36 !important; color: #f8f8f2 !important; }
+    body.theme-dracula header { background: #191a21 !important; border-bottom: 2px solid #bd93f9 !important; }
+    body.theme-dracula nav { background-color: #21222c !important; }
+    body.theme-dracula .bg-white { background-color: #44475a !important; color: #f8f8f2 !important; border-color: #6272a4 !important; }
+
+    body.theme-sepia { background-color: #fbf0d9 !important; color: #432818 !important; font-family: 'Courier Prime', monospace !important; }
+    body.theme-sepia header { background: #432818 !important; color: #ffe6a7 !important; }
+    body.theme-sepia nav { background-color: #2b1e10 !important; }
+    body.theme-sepia .bg-white { background-color: #fff9ec !important; color: #432818 !important; border-color: #bb9457 !important; }
+
+    @media print {
+        .no-print { display: none !important; }
+        .print-only { display: block !important; }
+        body { background: white !important; color: black !important; font-family: serif !important; }
+        .printable-area { border: none !important; box-shadow: none !important; margin: 0 !important; width: 100% !important; }
+    }
+
+    /* =====================================================================
+       RESPONSIVE LAYER: телефони, планшети, ноутбуки/ПК, великі екрани та ТВ
+       ===================================================================== */
+    html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+    body { overflow-x: clip; }
+    img, svg, video, canvas, iframe { max-width: 100%; }
+    main, header, nav { min-width: 0; }
+    main h1, main h2, main h3, main p, main td, main th { overflow-wrap: anywhere; }
+
+    /* Безпечні зони (виріз камери / «щілина» iPhone, закруглення екранів) */
+    header[role="banner"] { padding-top: env(safe-area-inset-top, 0px); }
+    header[role="banner"] > div, nav[role="navigation"] > div, main {
+        padding-left: max(1rem, env(safe-area-inset-left, 0px));
+        padding-right: max(1rem, env(safe-area-inset-right, 0px));
+    }
+
+    /* Вкладки навігації: горизонтальна прокрутка зі «снепом», без перенесення тексту */
+    #nav-tabs-container {
+        scroll-snap-type: x proximity;
+        -webkit-overflow-scrolling: touch;
+        scrollbar-width: thin;
+    }
+    #nav-tabs-container > * { flex-shrink: 0; white-space: nowrap; scroll-snap-align: start; }
+
+    /* Таблиці: плавна прокрутка пальцем */
+    .overflow-x-auto { -webkit-overflow-scrolling: touch; overscroll-behavior-x: contain; }
+
+    /* Модальні вікна: ніколи не вилазять за екран, прокручуються всередині */
+    [id^="modal-"] {
+        overflow-y: auto;
+        padding: max(.75rem, env(safe-area-inset-top, 0px)) max(.75rem, env(safe-area-inset-right, 0px))
+                 max(.75rem, env(safe-area-inset-bottom, 0px)) max(.75rem, env(safe-area-inset-left, 0px));
+    }
+    [id^="modal-"] > :is(div, form) { margin-left: 0 !important; margin-right: 0 !important; }
+    [id^="modal-"] > :is(div, form):not([class*="max-h-"]) {
+        max-height: calc(100vh - 1.5rem);
+        max-height: calc(100dvh - 1.5rem);
+        overflow-y: auto;
+    }
+    [id^="modal-"] [class*="max-h-[90vh]"] { max-height: calc(100vh - 1.5rem); max-height: calc(100dvh - 1.5rem); }
+
+    /* Плаваюча кнопка доступності та тости — з урахуванням безпечних зон */
+    button[aria-label^="Панель доступності та інклюзивності"] {
+        bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+        left: calc(1.25rem + env(safe-area-inset-left, 0px));
+    }
+    #toast-container {
+        bottom: calc(1.25rem + env(safe-area-inset-bottom, 0px));
+        right: calc(1.25rem + env(safe-area-inset-right, 0px));
+        max-width: calc(100vw - 2.5rem);
+    }
+
+    /* Чіткий фокус для клавіатури та пульта ТВ */
+    :focus-visible { outline: 3px solid #fbbf24; outline-offset: 2px; border-radius: 6px; }
+
+    /* ---------- ТЕЛЕФОНИ (до 640px) ---------- */
+    @media screen and (max-width: 639.98px) {
+        header h1 { font-size: .85rem; line-height: 1.1rem; }
+        header [data-i18n="college_name"] {
+            display: block; max-width: 46vw; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+        }
+        main { padding-top: 1rem; padding-bottom: 5.5rem; }
+
+        /* Випадаюче вікно сповіщень на всю ширину екрана */
+        #notifications-menu {
+            position: fixed; left: .75rem; right: .75rem; top: 4.75rem; width: auto; max-width: none;
+        }
+
+        /* Журнал: вужча закріплена колонка з іменами */
+        .sticky-col-2 { max-width: 120px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+        /* Тости на всю ширину */
+        #toast-container { left: .75rem; right: .75rem; align-items: stretch; }
+    }
+
+    /* Поля вводу ≥16px на мобільних — iOS не «зумить» сторінку при фокусі */
+    @media screen and (max-width: 767.98px) {
+        input:not([type="checkbox"]):not([type="radio"]):not([type="range"]):not([type="file"]),
+        select, textarea { font-size: 16px !important; }
+        #journal-table input, #journal-table select { font-size: 14px !important; }
+    }
+
+    /* Сенсорні екрани: комфортні цілі натискання */
+    @media (pointer: coarse) {
+        button, [role="button"], select, summary { min-height: 36px; }
+        table button, table [role="button"], #nav-tabs-container button { min-height: 0; }
+        #nav-tabs-container > * { padding-top: .8rem; padding-bottom: .8rem; }
+    }
+
+    /* ---------- Планшети (640–1023px) ---------- */
+    @media screen and (min-width: 640px) and (max-width: 1023.98px) {
+        main { padding-bottom: 5rem; }
+    }
+
+    /* ---------- Телефон у ландшафті / дуже низькі екрани ---------- */
+    @media screen and (max-height: 500px) and (orientation: landscape) {
+        header[role="banner"] { position: static; }
+        header .h-20 { min-height: 3.25rem; }
+        main { padding-top: .75rem; }
+    }
+
+    /* ---------- Великі екрани, 2K/4K монітори та ТВ ---------- */
+    /* Усе в Tailwind рахується в rem, тому масштабування кореня збільшує інтерфейс пропорційно */
+    @media screen and (min-width: 1536px) { html { font-size: 17px; } }
+    @media screen and (min-width: 1920px) {
+        html { font-size: 20px; }
+    }
+    @media screen and (min-width: 2560px) { html { font-size: 26px; } }
+    @media screen and (min-width: 3200px) { html { font-size: 32px; } }
+    @media screen and (min-width: 3840px) { html { font-size: 38px; } }
+
+    /* Режим ТВ (визначається скриптом за User-Agent): великі шрифти, товсті рамки фокуса, без курсору */
+    html.tv-mode { font-size: max(18px, 1.04vw); }
+    html.tv-mode :focus-visible { outline: 5px solid #fbbf24; outline-offset: 4px; }
+    html.tv-mode * { cursor: none !important; }
+    html.tv-mode body { padding-left: 2vw; padding-right: 2vw; padding-top: 1.5vh; padding-bottom: 1.5vh; }
+    html.tv-mode button, html.tv-mode [role="button"], html.tv-mode select { min-height: 44px; }
+    html.tv-mode table button { min-height: 0; }
+
+    /* Менше руху, якщо так налаштовано в системі */
+    @media (prefers-reduced-motion: reduce) {
+        *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+    }
+
+    /* ---------- ВИПРАВЛЕННЯ ШАПКИ: нічого не стискається і не вилазить ---------- */
+    header .h-20 { height: auto; min-height: 5rem; padding-top: .5rem; padding-bottom: .5rem; gap: .75rem; }
+    header .h-20 > div:first-child { flex-shrink: 0; }
+    header .h-20 > div:first-child * { white-space: nowrap; }
+    header .h-20 > div:first-child [data-i18n="college_name"] { overflow: visible; }
+    #era-badge { flex-shrink: 0; white-space: nowrap; }
+    /* Блок керування може переноситись на 2 рядки замість стискання логотипа */
+    #header-toolbar { white-space: nowrap; max-width: 100%; overflow-x: auto; }
+    #header-toolbar > * { flex-shrink: 0; }
+    @media screen and (max-width: 1535.98px) { #era-badge { display: none !important; } }
+    /* Широкі екрани: ширший контейнер, щоб вкладки й шапка вміщались */
+    @media screen and (min-width: 1536px) { .max-w-7xl { max-width: 100rem; } }
+    @media screen and (max-width: 639.98px) {
+        header .h-20 { min-height: 4rem; }
+        header .h-20 > div:first-child * { white-space: normal; }
+        header [data-i18n="college_name"] { white-space: nowrap; }
+    }

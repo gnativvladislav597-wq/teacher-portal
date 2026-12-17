@@ -1,0 +1,10 @@
+{
+  "name": "Цифровий освітній простір | Стрийський фаховий коледж ЛНУП",
+  "description": "Інтерактивна освітня платформа викладача комп'ютерних наук: WEB-технології та WEB-дизайн, Інформатика, Організація баз даних та знань.",
+  "requestFramePermissions": [
+    "microphone"
+  ],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
